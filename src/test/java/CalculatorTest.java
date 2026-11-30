@@ -36,7 +36,7 @@ class CalculatorTest {
     @Test
     void times() {
         assertEquals(10, calculator.times(2, 5));
-        assertEquals(0, calculator.add(0, 23));
+        assertEquals(0, calculator.times(0, 23));
     }
 
     @Test
