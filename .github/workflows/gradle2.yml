@@ -18,10 +18,11 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     strategy:
+      fail-fast: false
       matrix:
         os: [ ubuntu-latest, macos-latest, windows-latest ]
-        java: [ '11', '13', '17' ]
-
+        java: [ '11', '17', '21' ]
+    
     steps:
       - uses: actions/checkout@v4
 
@@ -35,4 +36,5 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build and test with Gradle Wrapper
-        run: bash ./gradlew build
+        run: ./gradlew build
+        shell: bash
